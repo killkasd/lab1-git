@@ -11,6 +11,10 @@ const double PI = 3.14159265358979;
 double ringArea(double R, double r) {
     return PI * (R * R - r * r);
 }
+// Ширина кольца
+double ringWidth(double R, double r) {
+    return R - r;
+}
 
 // ===== Главная функция: меню =====
 int main() {
@@ -20,12 +24,15 @@ int main() {
     do {
         cout << "\n=== Вариант 18: расчёты для кольца ===\n";
         cout << "1. Площадь кольца\n";
+        cout << "2. Ширина кольца\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
 
         switch (choice) {
         case 1:
+        case 2:
+            // Ввод данных для обоих пунктов одинаковый
             cout << "Введите внешний радиус R и внутренний радиус r: ";
             cin >> R >> r;
 
@@ -34,8 +41,12 @@ int main() {
                 cout << "Ошибка: внешний радиус R должен быть больше внутреннего r!\n";
                 break;
             }
-
-            cout << "Площадь = " << ringArea(R, r) << "\n";
+            if (choice == 1) {
+                cout << "Площадь = " << ringArea(R, r) << "\n";
+            }
+            else {
+                cout << "Ширина = " << ringWidth(R, r) << "\n";
+            }
             break;
 
         case 0:
